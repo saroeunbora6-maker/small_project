@@ -83,7 +83,7 @@ class HomeRemotDatasourse {
       "type":"pcs",
       "price":5.55,
       "desc":"ggggg",
-      "isFav":false,
+      "isFav":true,
       "nutrition":5.2,
       "review":4.1,
       "imageUrl":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHGfunozkZDQlO3C6eKUmoY8Oubd_hY4M6fg&s",

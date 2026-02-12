@@ -13,7 +13,6 @@ class Loginpage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
      return Scaffold(
-      appBar: AppBar(backgroundColor: Colors.amber),
       body: Column(
         children: [
           Spacer(),
@@ -21,15 +20,30 @@ class Loginpage extends StatelessWidget {
           BlocListener<AuthBloc, AuthStae>(
             listener: (context, state) {
               if (state is AuthSucces) {
-                ScaffoldMessenger.of(
+                Navigator.push(
                   context,
-                ).showSnackBar(SnackBar(content: Text('Welcome To Homepage')));
-                Navigator.push(context, MaterialPageRoute(builder: (_)=>HomeScreen()));
+                   MaterialPageRoute(builder: (_)=>HomeScreen())
+                  );
+                  ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      'Success',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    backgroundColor: Colors.green,
+                  ),
+                );
               }
-              if (state is AuthError) {
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text('Error Try again')));
+                if (state is AuthError) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                     state.message,
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    backgroundColor: Colors.red,
+                  ),
+                );
               }
               
             },

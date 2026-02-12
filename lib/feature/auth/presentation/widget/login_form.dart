@@ -18,6 +18,12 @@ class _LoginFormState extends State<LoginForm> {
     final  _passController=TextEditingController();
     final _formkey=GlobalKey<FormState>();
     bool ishintpassword=true;
+      @override
+  void dispose() {
+    // TODO: implement dispose  
+    _passController.dispose();
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
    
@@ -138,7 +144,6 @@ class _LoginFormState extends State<LoginForm> {
       return TextFormField(
         controller: textcontroller,
         keyboardType: keyboardType,
-      // obscureText: ishintpassword,
          decoration: InputDecoration(
             hintText: hint,
             hintStyle: AppTextStyle.smallgrey,

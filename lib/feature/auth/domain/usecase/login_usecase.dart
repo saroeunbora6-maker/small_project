@@ -1,4 +1,4 @@
-import 'package:project_small_app/feature/auth/domain/entities/user.dart';
+
 import 'package:project_small_app/feature/auth/domain/respositories/auth_respository.dart';
 
 class LoginUsecase {
@@ -6,7 +6,7 @@ class LoginUsecase {
 
   LoginUsecase(this.authRespository);
 
-  Future<User>call(String phone,String password){
+  Future<String>call(String phone,String password){
     return authRespository.login(phone: phone,password: password);
   }
 }

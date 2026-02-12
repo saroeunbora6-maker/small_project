@@ -1,6 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:project_small_app/core/routing/app_rout.dart';
 import 'package:project_small_app/core/theme/Text_style.dart';
 import 'package:project_small_app/core/theme/app_color.dart';
 import 'package:project_small_app/feature/home/domain/entities/banner.dart';
@@ -51,9 +52,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 SizedBox(height: 14,),
                 BlocBuilder<HomeBloc,HomeState>(
                   builder: (context,state){
-                    if(state is HomeLoading){
+                    if(state is HomeLoading){ 
                       return CircularProgressIndicator();
-                    }
+                    } 
                     if(state is HomeError){
                       return Center(
                       child:  Column(
@@ -122,6 +123,31 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
+      bottomNavigationBar: BottomNavigationBar(
+        onTap: (value) {
+            switch (value) {
+            case 0:
+              Navigator.pushNamed(context, AppRout.home);
+            case 1:
+              Navigator.pushNamed(context, AppRout.explore);
+            case 2:
+              Navigator.pushNamed(context, AppRout.cart);
+            case 3:
+              Navigator.pushNamed(context, AppRout.favorite);
+            case 4:
+              Navigator.pushNamed(context, AppRout.account);
+          }
+        },
+        type: BottomNavigationBarType.fixed,
+        items:[
+          BottomNavigationBarItem(icon: Icon(Icons.home),label: "Home"),
+          BottomNavigationBarItem(icon: Icon(Icons.explore),label: "Explore"),
+          BottomNavigationBarItem(icon: Icon(Icons.card_travel),label: "Cart"),
+          BottomNavigationBarItem(icon: Icon(Icons.favorite),label: "Favorite"),
+          BottomNavigationBarItem(icon: Icon(Icons.person),label: "Account"),
+        ],
+        
+         ),
     );
   }
   Widget _buildCartProduct(BuildContext context, Products item){

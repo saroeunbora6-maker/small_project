@@ -69,10 +69,10 @@ class _DetailPageState extends State<DetailPage> {
                 children: [
                   Text("${state.productDetail.name}",style: AppTextStyle.heading2,),
                   Spacer(),
-                  state.productDetail.isFav?
-                  Icon(Icons.favorite,color: Colors.red)
-                  :Icon(Icons.favorite_border_outlined),
-                  
+                 state.productDetail.isFav
+                ? const Icon(Icons.favorite, color: Colors.red)
+                : const Icon(Icons.favorite_border_outlined),
+
                 ],
               ),
             ),

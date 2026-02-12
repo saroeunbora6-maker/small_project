@@ -1,15 +1,41 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:project_small_app/core/storage/token_storage.dart';
 import 'package:project_small_app/core/theme/Text_style.dart';
 import 'package:project_small_app/core/theme/app_color.dart';
 import 'package:project_small_app/feature/auth/presentation/bloc/bloc.dart';
 import 'package:project_small_app/feature/auth/presentation/bloc/event.dart';
 import 'package:project_small_app/feature/auth/presentation/bloc/state.dart';
 import 'package:project_small_app/feature/auth/presentation/screen/loginPage.dart';
+import 'package:project_small_app/feature/home/presentation/screen/home_screen.dart';
 
-class OnboadingScreen extends StatelessWidget {
+class OnboadingScreen extends StatefulWidget {
   const OnboadingScreen({super.key});
 
+  @override
+  State<OnboadingScreen> createState() => _OnboadingScreenState();
+}
+
+class _OnboadingScreenState extends State<OnboadingScreen> {
+     @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkAuth();
+    });
+  }
+  Future<void>_checkAuth()async{
+    final tokenStorage =TokenStorage();
+    final token=await tokenStorage.getToken();
+    
+    if(token!=null && token.isNotEmpty){
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_)=>HomeScreen()));
+    }else{
+      Navigator.pushReplacement(context,MaterialPageRoute(builder: (_)=>Loginpage()));
+    }
+  }
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,7 +81,7 @@ class OnboadingScreen extends StatelessWidget {
                 ),
                 ),
 
-                BlocConsumer<AuthBloc,AuthStae>(
+               BlocConsumer<AuthBloc,AuthStae>(
             listener: (context, state) {
               if (state is OnboardNavigateLogin) {
                 Navigator.pushReplacement(
@@ -81,7 +107,7 @@ class OnboadingScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(15),
                     color: AppColor.primary,
-                  ),
+                  ),  
                   child: Center(
                     child: state is OnboardLoading
                         ? const CircularProgressIndicator(color: Colors.white)
